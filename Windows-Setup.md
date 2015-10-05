@@ -1,5 +1,3 @@
-## Windows Setup
-
 > We assume, that corresponding JRE and JDK versions as well as a recent version of Eclipse are installed.
 
 ### Android SDK
