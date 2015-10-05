@@ -37,6 +37,6 @@ You have two choices:
 ### Test Editor
 1. [Download Test Editor](http://testeditor.org/de/downloads/)
 2. To check if Test Editor works click on `Datei -> Demoprojekte erzeugen` and select `DemoWebTests`
-3. Edit `TestSzenarien -> GoogleStartSzenario` and change `starte Browser Firefox` to `starte Browser IE`
+3. Edit `TestSzenarien -> GoogleStartSzenario` and `TestSzenarien -> ApplikationStartSzenario` and change `starte Browser Firefox` to `starte Browser IE`
 4. Before launching a test you need to modify the security settings of Internet Explorer. Make sure in every `Zone` the checkbox `Enable Protected Mode` has the same value (checked or unchecked)
 5. Now launch a test. The Tests `SucheAkquinetTest` and `SucheSignalIdunaTest` will probably fail, because the name of the google search field changed.
