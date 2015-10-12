@@ -28,7 +28,11 @@ You have two choices:
 3. Start Appium and configure it as follows
    [![Appium configuration](images/appium-settings.png)](images/appium-settings.png)
    
-   The SDK Path isn't saved after exiting Appium, so make sure to set it again after launching Appium.
+   **Only needed, if SDK isn't found by Appium:**
+   > The SDK Path isn't saved after exiting Appium, so make sure to set it again after launching Appium.
+   
+   **If you run in timeout issues:**
+   > [![Custom Server Flags](images/appium-custom-server-flags.png)](images/appium-custom-server-flags.png)
 
    For the device name you can get a list of connected Android devices via `adb devices` [![ADB Devices](images/adb-devices.png)](images/adb-devices.png)
 
@@ -39,5 +43,5 @@ You have two choices:
 4. Before launching a test you need to modify the security settings of Internet Explorer. Make sure in every `Zone` the checkbox `Enable Protected Mode` has the same value (checked or unchecked)
 5. Now launch a test. The Tests `SucheAkquinetTest` and `SucheSignalIdunaTest` will probably fail, because the name of the google search field changed.
 
-### Testona Lizenzserver
-27000@winstall
+### Testona Licenceserver
+Should only work in HAW Network: `27000@winstall`
