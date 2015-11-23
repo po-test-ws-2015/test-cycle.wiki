@@ -51,3 +51,127 @@ Now you are nearly ready to do a first build of your fixture. But we need to add
 ```
 
 > Make sure to use the correct filename of your core fixture build ;)
+
+### Step 5 - "Installing" your fixture
+
+To be able to use your fixture in Test Editor you need to copy your built fixture and the needed dependencies.
+
+Just copy `${FIXTURE_ROOT}/target/${FIXTURE_NAME}-fixture-${VERSION_STRING}.jar` to `${TESTEDITOR_PATH}/plugins/org.testeditor.fixture.lib_${VERSION}/fixture` and all the libs from `${FIXTURE_ROOT}/target/libs` to `${TESTEDITOR_PATH}/plugins/org.testeditor.fixture.lib_${VERSION}/lib`.
+
+### Test Editor and Fitnesse files
+
+> We didn't find any way to create a Project in Test Editor using our fixture, so we created a default one and needed to edit the project files.
+
+So to really use the fixture in Test Editor, you have to create a new project and in it create a TestSuite and TestCase. Now we need to edit this project to use our fixture.
+
+In `${HOME}/.testeditor/${PROJECT_NAME}/FitNesseRoot/${PROJECT_NAME}/ScenarioLibrary` you will find the `content.txt`. Here you have to copy your content.txt of your fixture.
+
+Also be sure to replace the Files `AllActionGroups.xml` and `TechnicalBindingTypeCollection.xml` in `${HOME}/.testeditor/${PROJECT_NAME}` with the new ones.
+
+### File specific information
+
+#### content.txt
+
+The `content.txt` should look like this (`'''` are comments):
+
+```
+'''Import our package'''
+|import|
+|org.testeditor.fixture.appium|
+
+'''Tell fitnesse the name of our fixture '''
+!|Library|
+|org.testeditor.fixture.appium.AppiumFixture|
+
+-!|script|
+|setTimeout|10|
+|setElementlist|${ELEMENT_LISTE}|
+
+'''Define all available methods and their parameters.'''
+'''Make sure you have similar namings and texts in the other files to work properly.'''
+
+'''AbstractAppiumFixture - Start App (startApp)'''
+!|scenario|Starte App.|
+|startApp;|
+
+'''AbstractAppiumFixture - Stop App (stopApp)'''
+!|scenario|Stoppe App.|
+|stopApp;|
+
+'''AbstractAppiumFixture - Click element (doClick)'''
+!|scenario|Tippe Element|element|an.|
+|doClick;|@element|
+
+'''AbstractAppiumFixture - Check element's existence (elementExists)'''
+!|scenario|Prüfe ob Element|element|existiert.|
+|elementExists;|@element|
+
+'''AbstractAppiumFixture - Input text element (doTextinput)'''
+!|scenario|Tippe Text|text|in Element|element|ein.|
+|doTextinput;|@element|@text|
+```
+
+#### TechnicalBindingTypeCollection.xml
+
+The `TechnicalBindingTypeCollection.xml` looks like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<TechnicalBindingTypes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.1" xsi:noNamespaceSchemaLocation="../../org.testeditor.xmllibrary/resources/TechnicalBindingTypeCollection.xsd">
+
+    <TechnicalBindingType id="startApp" name="App starten">
+        <actionPart position="1" type="TEXT" value="Starte App."/>
+    </TechnicalBindingType>
+
+    <TechnicalBindingType id="stopApp" name="App stoppen">
+        <actionPart position="1" type="TEXT" value="Stoppe App."/>
+    </TechnicalBindingType>
+
+    <TechnicalBindingType id="doClick" name="Antippen">
+        <actionPart position="1" type="TEXT" value="Tippe Element"/>
+        <actionPart position="2" type="ARGUMENT" id="element" />
+        <actionPart position="3" type="TEXT" value="an." />
+    </TechnicalBindingType>
+
+    <TechnicalBindingType id="elementExists" name="Element existiert">
+        <actionPart position="1" type="TEXT" value="Prüfe ob Element"/>
+        <actionPart position="2" type="ARGUMENT" id="element" />
+        <actionPart position="3" type="TEXT" value="existiert." />
+    </TechnicalBindingType>
+
+    <TechnicalBindingType id="doTextinput" name="Text eingeben">
+        <actionPart position="1" type="TEXT" value="Tippe Text"/>
+        <actionPart position="2" type="ARGUMENT" id="text" />
+        <actionPart position="3" type="TEXT" value="in Element"/>
+        <actionPart position="4" type="ARGUMENT" id="element" />
+        <actionPart position="5" type="TEXT" value="ein."/>
+    </TechnicalBindingType>
+
+</TechnicalBindingTypes>
+```
+
+Each `TechnicalBindingType` is a rule to create and parse the tests. It has an id, a name and must contain at least one `actionPart`.
+
+The `actionPart`s hava a position and a type. Depending on the type they should have an id or value or nothing if they are of the type `ACTION_NAME`.
+
+#### AllActionGroups.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ActionGroups xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://testeditor.org/xsd_schema/v_1_1/AllActionGroups.xsd"
+    schemaVersion="1.1">
+
+    <ActionGroup name="App">
+        <action technicalBindingType="startApp" />
+        <action technicalBindingType="stopApp" />
+        <action technicalBindingType="doClick" />
+        <action technicalBindingType="doTextinput" />
+        <action technicalBindingType="elementExists" />
+    </ActionGroup>
+
+</ActionGroups>
+```
+
+These are the bindings to the `TechnicalBindingTypes` definitions, so they appear in the frontend.
