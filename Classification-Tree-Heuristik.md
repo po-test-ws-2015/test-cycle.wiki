@@ -16,3 +16,29 @@ Man erstelle eine Classification mit n - wobei n die Anzahl der Auswahlmöglichk
 Der daraus resultierende Teilbaum könnte somit eine Classification `Loginauswahl` besitzen mit den Classes `HELIOS Login Button geklickt` und `Gast Login Button geklickt`.
 
 [![HAW App - Startbildschirm als Baum](images/haw-start-screen-tree.png)](images/haw-start-screen-tree.png)
+
+### Fall 2
+
+**Es existiere mindestens ein Eingabefeld, dessen Eingaben nur unter bestimmten Voraussetzungen gültig sind.**
+
+Für jedes Eingabefeld erstelle man eine Classification mit den Classes `korrekt ausgefüllt` und `inkorrekt ausgefüllt`. Alternativ könnten auch gültige und ungültige Eingaben Teil der Classes sein z.B. `a`, `ab`, `ab1`, `+-#`. 
+
+**Beispiel:** Der HELIOS Login der HAW App besitzt zwei Eingabefelder `Benutzername` und `Passwort`.
+
+[![HAW App - Login](images/haw-login-screen.png)](images/haw-login-screen.png)
+
+Man erstellt nun zwei Classifications für diese mit den oben genannten Classes. Zudem für den Loginbutton eine Classification mit der Class `geklickt`.
+
+[![HAW App - Login als Baum](images/haw-login-screen-tree.png)](images/haw-login-screen-tree.png)
+
+### Fall 3
+
+**Es existiere die Möglichkeit einen Schritt zurück zu gehen.**
+
+Hier stößt man auf das Problem, dass es keine Möglichkeit gibt innerhalb eines Classification Trees zurück zu gehen. Somit müsste mindestens der vorherige Teilbaum dupliziert & eingefügt werden, alle vorherigen Teilbäume dupliziert & eingefügt werden oder der Zweig für diesen Fall enden.
+
+Dieses Problem existiert auch, wenn nach dem Absenden oder Speichern von Daten wieder die gleiche Ansicht gezeigt wird. Da ein Zustandsübergang stattgefunden hat, muss jedoch im Baum weitergegangen werden.
+
+**Beispiel:** Der Login der HAW App kann fehlschlagen. Dies kann verschiedene Gründe haben. Z.B. falsche Kombination aus Benutzername und Passwort oder auch eine fehlende Verbindung.
+
+[![HAW App - Login mit Fehlschlag als Baum](images/example-back-or-incorrect-data.png)](images/example-back-or-incorrect-data.png)
