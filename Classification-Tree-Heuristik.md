@@ -42,3 +42,42 @@ Dieses Problem existiert auch, wenn nach dem Absenden oder Speichern von Daten w
 **Beispiel:** Der Login der HAW App kann fehlschlagen. Dies kann verschiedene Gründe haben. Z.B. falsche Kombination aus Benutzername und Passwort oder auch eine fehlende Verbindung.
 
 [![HAW App - Login mit Fehlschlag als Baum](images/example-back-or-incorrect-data.png)](images/example-back-or-incorrect-data.png)
+
+
+### Fall 5
+
+**Es existiere eine Eingabe, welche auf Korrektheit geprüft werden soll und unterschiedliche Zielansichten aufweist.**
+
+Hierfür werden Dependency Rules benötigt. Es muss eine Regel erstellt werden, welche die möglichen gültigen und ungültigen Kombinationen überprüft und je nachdem den Teilbaum der jeweiligen Zielansicht erlaubt.
+
+**Beispiel:** Wieder der Login der HAW App. Sind die Logindaten korrekt, so gelangt man zur Fakultäts- und Departmentauswahl. Sind diese inkorrekt, so bleibt man auf der Loginansicht.
+
+Wir erstellen nun nach dem Klick auf den Loginbutton einen neuen Teilbaum mit der Classification `Loginüberprüfung`, welche die Classes `Login korrekt` und `Login inkorrekt` besitzt. Mit einer Dependency Rule überprüfen wir für die einzelnen Testcases, welcher Teilbaum gewählt werden darf (Alles was auf `Login korrekt` oder `Login inkorrekt` folgt).
+
+# TODO: Dependency Rule für Login kopieren und erklären
+
+```
+(
+    Helios Login AND 
+    (
+        (
+            Loginname#inkorrekt ausgefüllt
+            OR Passwort#inkorrekt ausgefüllt
+        )
+        AND Login inkorrekt
+        AND NOT Login korrekt
+    )
+    XOR 
+    (
+        (
+            Loginname#korrekt ausgefüllt
+            AND Password#korrekt ausgefüllt
+        )
+        AND Login korrekt
+        AND NOT Login inkorrekt
+    )
+)
+XOR Gast Login;
+```
+
+[![HAW App - Login mit Fehlschlag als Baum](images/example-back-or-incorrect-data.png)](images/example-back-or-incorrect-data.png)
