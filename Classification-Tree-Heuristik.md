@@ -44,7 +44,7 @@ Dieses Problem existiert auch, wenn nach dem Absenden oder Speichern von Daten w
 [![HAW App - Login mit Fehlschlag als Baum](images/example-back-or-incorrect-data.png)](images/example-back-or-incorrect-data.png)
 
 
-### Fall 5
+### Fall 4
 
 **Es existiere eine Eingabe, welche auf Korrektheit geprüft werden soll und unterschiedliche Zielansichten aufweist.**
 
@@ -54,7 +54,7 @@ Hierfür werden Dependency Rules benötigt. Es muss eine Regel erstellt werden, 
 
 Wir erstellen nun nach dem Klick auf den Loginbutton einen neuen Teilbaum mit der Classification `Loginüberprüfung`, welche die Classes `Login korrekt` und `Login inkorrekt` besitzt. Mit einer Dependency Rule überprüfen wir für die einzelnen Testcases, welcher Teilbaum gewählt werden darf (Alles was auf `Login korrekt` oder `Login inkorrekt` folgt).
 
-# TODO: Dependency Rule für Login kopieren und erklären
+# TODO: Dependency Rule für Login erklären
 
 ```
 (
