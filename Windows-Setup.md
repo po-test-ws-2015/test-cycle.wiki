@@ -9,6 +9,8 @@
    [![Android SDK - Packages to select](images/android-sdk-manager.png)](images/android-sdk-manager.png)
 6. Click on `Install packages...`, it'll take some time
 
+*Note:* For faster emulation make sure to use a VM like in this post: http://stackoverflow.com/questions/2662650/making-the-android-emulator-run-faster
+
 ### Android Device
 You have two choices:
 
