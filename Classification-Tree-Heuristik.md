@@ -54,8 +54,6 @@ Hierfür werden Dependency Rules benötigt. Es muss eine Regel erstellt werden, 
 
 Wir erstellen nun nach dem Klick auf den Loginbutton einen neuen Teilbaum mit der Classification `Loginüberprüfung`, welche die Classes `Login korrekt` und `Login inkorrekt` besitzt. Mit einer Dependency Rule überprüfen wir für die einzelnen Testcases, welcher Teilbaum gewählt werden darf (Alles was auf `Login korrekt` oder `Login inkorrekt` folgt).
 
-# TODO: Dependency Rule für Login erklären
-
 ```
 (
     Helios Login AND 
